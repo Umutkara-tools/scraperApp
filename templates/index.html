@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <title>Scraper Pro Debugger</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="glass-container">
+        <header>
+            <div class="header-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </div>
+            <h1>Scraper Pro</h1>
+            <p>Selector & DOM Inspector</p>
+        </header>
+
+        <section class="card-form">
+            <div class="input-box">
+                <label>Hedef Web Sitesi</label>
+                <input type="text" id="url" placeholder="https://site.com">
+            </div>
+            <div class="input-box">
+                <label>Ana Liste (Wrapper)</label>
+                <input type="text" id="main_sel" placeholder=".items li">
+            </div>
+            <div class="form-row">
+                <div class="input-box">
+                    <label>Başlık Seçici</label>
+                    <input type="text" id="title_sel" placeholder="h3::text">
+                </div>
+                <div class="input-box">
+                    <label>Poster Seçici</label>
+                    <input type="text" id="img_sel" placeholder="img::attr(src)">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-box">
+                    <label>IMDb Puanı Seçici</label>
+                    <input type="text" id="rating_sel" placeholder=".rating::text">
+                </div>
+                <div class="input-box">
+                    <label>Dil Bilgisi Seçici</label>
+                    <input type="text" id="lang_sel" placeholder=".lang::text">
+                </div>
+            </div>
+            <button id="scrapeBtn" class="glow-button">SORGULA</button>
+            <button id="consoleBtn" class="console-button">KONSOL ÇIKTISI</button>
+            <div id="status" class="status-msg">Sorgu bekleniyor...</div>
+        </section>
+
+        <div id="resultsGrid" class="results-grid"></div>
+    </div>
+
+    <div id="consoleModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <h3 id="modalTitle" style="flex-shrink: 0; margin-right: 5px;">Output</h3>
+                    
+                    <div id="searchContainer" class="hidden" style="display: flex; align-items: center; background: #0a0f1e; ">
+                        <input type="text" id="searchInput" placeholder="Ara..." style="background: transparent; border: none; color: #7cfc00; font-size: 11px; outline: none; width: 100px; padding: 4px 0;">
+                        
+                        <div style="display: flex; gap: 2px; margin-left: 5px; border-left: 1px solid #1e293b; padding-left: 5px;">
+                            <button id="prevMatch" style="background:none; border:none; color:#94a3b8; cursor:pointer; padding:2px; font-size:10px;">▲</button>
+                            <button id="nextMatch" style="background:none; border:none; color:#94a3b8; cursor:pointer; padding:2px; font-size:10px;">▼</button>
+                        </div>
+
+                        <span id="searchCount" style="font-size: 10px; color: #3b82f6; font-weight: 800; min-width: 25px; text-align: right; margin-left: 5px;">0/0</span>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button id="copyBtn" class="icon-btn-small" title="Kopyala">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        </button>
+                        <button id="viewHtmlBtn" class="icon-btn-small" title="HTML Kodunu Gör">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        </button>
+                        <button id="fullScreenBtn" class="icon-btn-small" title="Tam Ekran">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                <button id="closeModal" class="close-btn" style="padding-left: 10px; flex-shrink: 0;">&times;</button>
+            </div>
+            <pre id="jsonOutput">Henüz veri çekilmedi...</pre>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='storage.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
